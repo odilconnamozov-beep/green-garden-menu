@@ -1,249 +1,262 @@
+
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251d">
+<title>GREEN GARDEN — Premium Restaurant Menu</title>
 
-<title>GREEN GARDEN Restaurant — Меню</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#10251d;color:#f8f4e9;font-family:Arial,sans-serif}
-
-header{text-align:center;padding:38px 16px 28px;background:linear-gradient(140deg,#183d2d,#0b1d16);border-bottom:1px solid #b99a52}
-
-.logo{font-size:13px;letter-spacing:5px;color:#d7bd79}
-
-h1{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;color:#e4cc8d;margin:12px 0}
-
-.subtitle{color:#d9d3c2;font-size:13px;letter-spacing:2px}
-
-main{max-width:1050px;margin:auto;padding:22px 15px 50px}
-
-.intro{text-align:center;color:#d5c9a8;margin:8px 0 24px;font-family:Georgia,serif;font-size:19px}
-
-.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 18px;scrollbar-width:none}
-
-.categories button{white-space:nowrap;border:1px solid #b99a52;background:transparent;color:#e8d8aa;border-radius:25px;padding:10px 16px;font-size:13px}
-
-.categories button.active,.categories button:hover{background:#b99a52;color:#10251d}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:17px}
-
-.card{background:#19372a;border:1px solid #34513c;border-radius:13px;overflow:hidden}
-
-.card img{width:100%;height:175px;object-fit:cover;display:block}
-
-.info{padding:15px}
-
-.name{font-family:Georgia,serif;color:#e7cf91;font-size:19px;margin:0 0 8px}
-
-.desc{font-size:13px;color:#d2d7cc;line-height:1.5;min-height:38px;margin:0 0 13px}
-
-.bottom{display:flex;justify-content:space-between;align-items:center}
-
-.price{font-size:18px;color:#e4c77e;font-weight:bold}
-
-.currency{font-size:12px;color:#d6d0bd}
-
-footer{text-align:center;padding:27px 15px;color:#c3b78f;border-top:1px solid #526348;font-size:12px;letter-spacing:1px}
-
+:root{--bg:#0c1b14;--panel:#14291e;--gold:#d5b66f;--cream:#f6f0df;--muted:#b8b9a8}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,sans-serif}
+button{font:inherit;cursor:pointer}
+.hero{
+min-height:410px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:65px 20px;position:relative;overflow:hidden;
+background:linear-gradient(180deg,rgba(5,15,10,.48),rgba(5,15,10,.92)),
+url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800") center/cover;
+}
+.hero:after{content:"";position:absolute;inset:12px;border:1px solid rgba(213,182,111,.35);pointer-events:none}
+.hero-content{position:relative;z-index:1;animation:heroIn 1.2s ease both}
+.eyebrow{color:var(--gold);letter-spacing:7px;font-size:11px}
+h1{font:600 clamp(48px,10vw,82px) "Cormorant Garamond",serif;letter-spacing:5px;margin:16px 0;color:#f2dfaa}
+.subtitle{letter-spacing:4px;font-size:12px;color:#e4dfce}
+.hero-line{width:75px;height:1px;background:var(--gold);margin:25px auto}
+.hero-note{font:italic 22px "Cormorant Garamond",serif;color:#e9ddc4}
+main{max-width:1150px;margin:auto;padding:35px 18px 75px}
+.intro{text-align:center;margin:0 auto 35px;max-width:650px}
+.intro h2{font:500 38px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 8px}
+.intro p{font-size:13px;color:var(--muted);line-height:1.8}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 25px;scrollbar-width:none;justify-content:center}
+.categories::-webkit-scrollbar{display:none}
+.categories button{flex-shrink:0;background:transparent;border:1px solid rgba(213,182,111,.5);border-radius:30px;padding:11px 19px;color:#e8d9b7;font-size:12px;transition:.3s}
+.categories button:hover,.categories button.active{background:var(--gold);color:#10251d;border-color:var(--gold);box-shadow:0 5px 25px #d5b66f35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.card{background:linear-gradient(145deg,#1b3829,#10251b);border:1px solid #34513c;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease,border-color .35s,box-shadow .35s;cursor:pointer}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 18px 45px #0007}
+.image-wrap{height:205px;overflow:hidden;position:relative}
+.image-wrap:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#10251d99)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.card:hover img{transform:scale(1.09);filter:saturate(1.12)}
+.info{padding:17px}
+.name{font:600 25px "Cormorant Garamond",serif;color:#e7cf91;margin:0 0 8px}
+.desc{font-size:12px;color:#c8cfc5;line-height:1.7;min-height:40px;margin:0 0 16px}
+.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff17;padding-top:13px}
+.price{font-size:17px;color:var(--gold);font-weight:700}
+.currency{font-size:10px;color:#c9c1aa;font-weight:400}
+.details{font-size:10px;color:var(--muted);letter-spacing:1px}
+footer{text-align:center;padding:40px 15px;border-top:1px solid #8d774044;color:#c3b78f;font-size:11px;letter-spacing:2px}
+.footer-name{font:500 25px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:12px}
+.modal{position:fixed;inset:0;background:#000c;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{background:#14291e;border:1px solid #b99a52;border-radius:16px;max-width:480px;width:100%;overflow:hidden;transform:translateY(25px) scale(.97);transition:.35s}
+.modal.open .modal-box{transform:translateY(0) scale(1)}
+.modal-box img{width:100%;height:250px;object-fit:cover;display:block}
+.modal-info{padding:22px}
+.modal-info h2{font:600 34px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 10px}
+.modal-info p{color:#d2d7cc;font-size:13px;line-height:1.8}
+.modal-price{color:var(--gold);font-size:21px;font-weight:700}
+.close{position:absolute;right:12px;top:12px;border:1px solid #ffffff66;background:#10251d;color:white;border-radius:50%;width:38px;height:38px;font-size:20px}
+.modal-image{position:relative}
+@keyframes heroIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+.hero{min-height:340px;padding:55px 15px}
+.hero:after{inset:8px}
+h1{letter-spacing:3px}
+main{padding:28px 14px 55px}
+.intro h2{font-size:33px}
+.categories{justify-content:flex-start}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.image-wrap{height:145px}
+.info{padding:12px}
+.name{font-size:21px}
+.desc{font-size:11px;min-height:55px}
+.price{font-size:14px}
+.details{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
 </style>
-
 </head>
 
 <body>
-
-<header>
-
-<div class="logo">WELCOME TO</div>
-
+<header class="hero">
+<div class="hero-content">
+<div class="eyebrow">WELCOME TO</div>
 <h1>GREEN GARDEN</h1>
-
 <div class="subtitle">RESTAURANT · DUSHANBE</div>
-
+<div class="hero-line"></div>
+<div class="hero-note">Вкус, который объединяет традиции</div>
+</div>
 </header>
 
 <main>
-
-<p class="intro">Вкус, который объединяет традиции</p>
+<section class="intro">
+<h2>Наше меню</h2>
+<p>Откройте для себя вкус настоящего гостеприимства. Каждое блюдо приготовлено с заботой и вниманием к деталям.</p>
+</section>
 
 <div class="categories" id="categories">
-
 <button class="active" data-cat="Все">Все меню</button>
-
 <button data-cat="Завтраки">Завтраки</button>
-
 <button data-cat="Салаты">Салаты</button>
-
 <button data-cat="Супы">Супы</button>
-
 <button data-cat="Европейская кухня">Европейская кухня</button>
-
 <button data-cat="Таджикская кухня">Таджикская кухня</button>
-
 <button data-cat="Десерты">Десерты</button>
-
 <button data-cat="Напитки">Напитки</button>
-
 </div>
 
 <div class="grid" id="menu"></div>
-
 </main>
 
 <footer>
-
-GREEN GARDEN RESTAURANT<br><br>
-
+<div class="footer-name">GREEN GARDEN</div>
+RESTAURANT · DUSHANBE
+<br><br>
 Приятного аппетита!
-
 </footer>
 
+<div class="modal" id="modal" aria-hidden="true">
+<div class="modal-box">
+<div class="modal-image">
+<img id="modalImg" src="" alt="">
+<button class="close" id="closeModal" aria-label="Закрыть">×</button>
+</div>
+<div class="modal-info">
+<h2 id="modalName"></h2>
+<p id="modalDesc"></p>
+<div class="modal-price" id="modalPrice"></div>
+</div>
+</div>
+</div>
+
 <script>
-
 const dishes=[
-
 ["Завтраки","Английский завтрак","Яйца, сосиски, фасоль, тосты и свежие овощи",45,"https://images.unsplash.com/photo-1525351484163-7529414344d8"],
-
 ["Завтраки","Омлет с сыром","Нежный омлет с сыром и зеленью",28,"https://images.unsplash.com/photo-1525351484163-7529414344d8"],
-
 ["Завтраки","Сырники","Домашние сырники со сметаной",30,"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"],
-
 ["Салаты","Цезарь с курицей","Курица, салат, сухарики, сыр и соус",48,"https://images.unsplash.com/photo-1546793665-c74683f339c1"],
-
 ["Салаты","Греческий салат","Помидоры, огурцы, оливки, сыр фета",42,"https://images.unsplash.com/photo-1540420773420-3366772f4999"],
-
 ["Салаты","Овощной салат","Свежие сезонные овощи и зелень",25,"https://images.unsplash.com/photo-1512621776951-a57141f2eefd"],
-
 ["Супы","Борщ","Традиционный борщ со сметаной",35,"https://images.unsplash.com/photo-1547592166-23ac45744acd"],
-
 ["Супы","Куриный суп","Домашний суп с курицей и лапшой",30,"https://images.unsplash.com/photo-1547592180-85f173990554"],
-
 ["Супы","Суп-пюре грибной","Нежный крем-суп из шампиньонов",38,"https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a"],
-
 ["Европейская кухня","Стейк из говядины","Сочный стейк с гарниром",95,"https://images.unsplash.com/photo-1546833999-b9f581a1996d"],
-
 ["Европейская кухня","Паста Карбонара","Паста с беконом, сыром и сливочным соусом",55,"https://images.unsplash.com/photo-1473093295043-cdd812d0e601"],
-
 ["Европейская кухня","Курица с картофелем","Запечённая курица с картофельным гарниром",58,"https://images.unsplash.com/photo-1532550907401-a500c9a57435"],
-
 ["Европейская кухня","Пицца Маргарита","Томатный соус, моцарелла и базилик",60,"https://images.unsplash.com/photo-1574071318508-1cdbab80d002"],
-
 ["Таджикская кухня","Плов","Традиционный таджикский плов с говядиной",55,"https://images.unsplash.com/photo-1512058564366-18510be2db19"],
-
 ["Таджикская кухня","Курутоб","Традиционное блюдо с лепёшкой, творогом и овощами",40,"https://images.unsplash.com/photo-1547592180-85f173990554"],
-
 ["Таджикская кухня","Манты","Домашние манты с мясом",45,"https://images.unsplash.com/photo-1563245372-f21724e3856d"],
-
 ["Таджикская кухня","Шашлык","Ароматный шашлык из говядины",65,"https://images.unsplash.com/photo-1544025162-d76694265947"],
-
 ["Десерты","Чизкейк","Нежный сливочный чизкейк",32,"https://images.unsplash.com/photo-1533134242443-d4fd215305ad"],
-
 ["Десерты","Тирамису","Итальянский десерт с кофе и кремом",35,"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9"],
-
 ["Десерты","Фруктовая тарелка","Ассорти из свежих сезонных фруктов",38,"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea"],
-
 ["Напитки","Лимонад","Домашний лимонад с лимоном и мятой",20,"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4"],
-
 ["Напитки","Свежевыжатый сок","Натуральный сок на выбор",25,"https://images.unsplash.com/photo-1600271886742-f049cd451bba"],
-
 ["Напитки","Кофе Капучино","Кофе эспрессо с молочной пеной",22,"https://images.unsplash.com/photo-1509042239860-f550ce710b93"],
-
 ["Напитки","Чайник чая","Чёрный или зелёный чай",18,"https://images.unsplash.com/photo-1544787219-7f47ccb76574"]
-
 ];
 
 const menu=document.getElementById("menu");
+const modal=document.getElementById("modal");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.08});
 
 function show(category){
-
 menu.innerHTML="";
-
-dishes.filter(d=>category==="Все"||d[0]===category).forEach(d=>{
-
+dishes.filter(d=>category==="Все"||d[0]===category).forEach((d,index)=>{
 const card=document.createElement("article");
-
 card.className="card";
+card.style.transitionDelay=(index%6)*65+"ms";
 
+const wrap=document.createElement("div");
+wrap.className="image-wrap";
 const img=document.createElement("img");
-
-img.src=d[4];
-
+img.src=d[4]+"?auto=format&fit=crop&w=900&q=85";
 img.alt=d[1];
-
 img.loading="lazy";
+wrap.appendChild(img);
 
 const info=document.createElement("div");
-
 info.className="info";
-
 const name=document.createElement("h2");
-
 name.className="name";
-
 name.textContent=d[1];
 
 const desc=document.createElement("p");
-
 desc.className="desc";
-
 desc.textContent=d[2];
 
 const bottom=document.createElement("div");
-
 bottom.className="bottom";
-
 const price=document.createElement("span");
-
 price.className="price";
-
 price.textContent=d[3]+" ";
-
 const currency=document.createElement("span");
-
 currency.className="currency";
-
 currency.textContent="сомони";
-
 price.appendChild(currency);
 
-bottom.appendChild(price);
+const details=document.createElement("span");
+details.className="details";
+details.textContent="ПОДРОБНЕЕ ↗";
 
+bottom.append(price,details);
 info.append(name,desc,bottom);
-
-card.append(img,info);
-
+card.append(wrap,info);
+card.addEventListener("click",()=>openDish(d));
 menu.appendChild(card);
-
+observer.observe(card);
 });
+}
 
+function openDish(d){
+document.getElementById("modalImg").src=d[4]+"?auto=format&fit=crop&w=1000&q=90";
+document.getElementById("modalImg").alt=d[1];
+document.getElementById("modalName").textContent=d[1];
+document.getElementById("modalDesc").textContent=d[2];
+document.getElementById("modalPrice").textContent=d[3]+" сомони";
+modal.classList.add("open");
+modal.setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+}
+
+function closeDish(){
+modal.classList.remove("open");
+modal.setAttribute("aria-hidden","true");
+document.body.style.overflow="";
 }
 
 document.querySelectorAll(".categories button").forEach(btn=>{
-
 btn.addEventListener("click",()=>{
-
 document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-
 btn.classList.add("active");
-
 show(btn.dataset.cat);
-
+});
 });
 
-});
+document.getElementById("closeModal").addEventListener("click",closeDish);
+modal.addEventListener("click",e=>{if(e.target===modal)closeDish()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDish()});
 
 show("Все");
-
 </script>
-
 </body>
-
 </html>
